@@ -1,0 +1,230 @@
+---
+// contact/index.astro - お問い合わせページ（GoogleフォームURL差し込み対応）
+import Layout from '../../layouts/Layout.astro';
+import { siteConfig } from '../../config/site.config';
+
+const breadcrumbs = [
+  { name: 'ホーム', href: '/' },
+  { name: 'お問い合わせ', href: '/contact/' },
+];
+
+const formUrl = (siteConfig.contactFormUrl || '').trim();
+const hasFormUrl = formUrl.startsWith('https://') || formUrl.startsWith('http://');
+---
+
+<Layout
+  title="お問い合わせ"
+  currentPath="/contact/"
+  description={`${siteConfig.siteName}への記事内容のご指摘、誤植報告、掲載・取材のご相談等のお問い合わせ窓口です。`}
+  breadcrumbs={breadcrumbs}
+>
+  <article class="contact-page">
+    <header class="page-header">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <ol>
+            <li><a href="/">ホーム</a></li>
+            <li aria-current="page">お問い合わせ</li>
+          </ol>
+        </nav>
+        <h1 class="page-title">お問い合わせ</h1>
+        <p class="page-description">
+          {siteConfig.siteName}への記事内容のご指摘、料金改定情報の共有、掲載・提携に関するご相談は下記窓口よりご連絡ください。
+        </p>
+      </div>
+    </header>
+
+    <div class="contact-body">
+      <div class="container">
+        <!-- GoogleフォームURLは src/config/site.config.ts の contactFormUrl に設定してください -->
+        <section class="contact-card" aria-labelledby="contact-form-heading">
+          <h2 id="contact-form-heading">お問い合わせフォーム</h2>
+
+          {hasFormUrl ? (
+            <div class="form-ready">
+              <p>
+                以下のボタンより専用のお問い合わせフォーム（Googleフォーム）へお進みください。通常3営業日以内を目安に内容を確認いたします。
+              </p>
+              <a
+                href={formUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-lg"
+              >
+                お問い合わせフォームを開く（外部フォーム）
+              </a>
+            </div>
+          ) : (
+            <div class="form-placeholder" role="status">
+              <span class="placeholder-badge">GoogleフォームURL差し込み用プレースホルダー</span>
+              <p class="placeholder-lead">
+                現在、専用のお問い合わせフォーム（Googleフォーム）を設置準備中です。
+              </p>
+              <p class="placeholder-note">
+                サイト管理者向け案内：<code>src/config/site.config.ts</code> 内の <code>contactFormUrl</code> にGoogleフォームの公開URLを設定すると、この領域にフォームへの送信ボタンが表示されます。
+              </p>
+            </div>
+          )}
+
+          {siteConfig.author.email && (
+            <p class="contact-email-note">
+              メールでのご連絡先：<a href={`mailto:${siteConfig.author.email}`}>{siteConfig.author.email}</a>
+            </p>
+          )}
+        </section>
+
+        <section class="contact-card" aria-labelledby="contact-policy-heading">
+          <h2 id="contact-policy-heading">お問い合わせにあたってのお願い</h2>
+          <ul>
+            <li>個別の技術トラブルサポートや有料導入コンサルティングにはお答えできない場合があります。</li>
+            <li>営業・勧誘目的のご連絡には返信いたしかねる場合があります。あらかじめご了承ください。</li>
+            <li>お送りいただいた個人情報は、<a href="/privacy/">プライバシーポリシー</a>に基づき適切に管理いたします。</li>
+            <li>運営体制や編集方針については<a href="/about/">運営者情報ページ</a>、掲載情報の取り扱いは<a href="/disclaimer/">免責事項ページ</a>をご覧ください。</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .contact-page {
+    background: var(--color-bg);
+  }
+
+  .page-header {
+    background: var(--color-bg-white);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-2xl) 0 var(--space-xl);
+  }
+
+  .breadcrumb {
+    margin-bottom: var(--space-lg);
+  }
+
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+    list-style: none;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .breadcrumb a {
+    color: var(--color-text-secondary);
+  }
+
+  .breadcrumb li[aria-current='page'] {
+    color: var(--color-text);
+    font-weight: 500;
+  }
+
+  .breadcrumb li:not(:last-child)::after {
+    content: '/';
+    margin-left: var(--space-sm);
+    color: var(--color-text-muted);
+  }
+
+  .page-title {
+    font-size: clamp(var(--text-2xl), 5vw, var(--text-4xl));
+    font-weight: 800;
+    margin-bottom: var(--space-md);
+  }
+
+  .page-description {
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+    max-width: 720px;
+    margin: 0;
+  }
+
+  .contact-body {
+    padding: var(--space-2xl) 0 var(--space-3xl);
+  }
+
+  .contact-body .container {
+    max-width: 820px;
+  }
+
+  .contact-card {
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    margin-bottom: var(--space-lg);
+  }
+
+  .contact-card h2 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: 2px solid var(--color-primary);
+  }
+
+  .contact-card p,
+  .contact-card li {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+
+  .contact-card ul {
+    margin: var(--space-sm) 0 0;
+    padding-left: var(--space-xl);
+  }
+
+  .contact-card li {
+    margin-bottom: var(--space-xs);
+  }
+
+  .form-ready {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
+  }
+
+  .form-placeholder {
+    padding: var(--space-lg);
+    background: var(--color-bg-alt);
+    border: 1px dashed var(--color-border-strong);
+    border-radius: var(--radius-lg);
+  }
+
+  .placeholder-badge {
+    display: inline-block;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    padding: 2px var(--space-sm);
+    border-radius: var(--radius-sm);
+    background: var(--color-info-bg);
+    color: var(--color-info);
+    border: 1px solid var(--color-info-border);
+    margin-bottom: var(--space-sm);
+  }
+
+  .placeholder-lead {
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: var(--space-xs);
+  }
+
+  .placeholder-note {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+
+  .contact-email-note {
+    margin-top: var(--space-md);
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 640px) {
+    .contact-card {
+      padding: var(--space-lg);
+    }
+  }
+</style>
